@@ -1,0 +1,23 @@
+{
+  "appId": "com.vrat.kashipanchang",
+  "appName": "व्रत",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#FDF8F2",
+    "allowMixedContent": false,
+    "captureInput": true
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "launchAutoHide": true,
+      "backgroundColor": "#FDF8F2",
+      "androidSplashResourceName": "splash",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#C85A17"
+    }
+  }
+}

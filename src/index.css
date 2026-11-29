@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: 'Noto Sans Devanagari', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+.safe-top {
+  padding-top: max(env(safe-area-inset-top), 12px);
+}
+
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 10px);
+}
+
+/* Hide native scrollbar on filter chip bar while keeping smooth touch scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom saffron range slider for filter chips */
+input[type='range'].vrat-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #EFE3D4;
+  outline: none;
+}
+
+input[type='range'].vrat-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 32px;
+  height: 12px;
+  border-radius: 9999px;
+  background: #C85A17;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(200, 90, 23, 0.4);
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].vrat-slider::-webkit-slider-thumb:active {
+  transform: scale(1.12);
+  background: #A3430E;
+}
+
+input[type='range'].vrat-slider::-moz-range-thumb {
+  width: 32px;
+  height: 12px;
+  border: none;
+  border-radius: 9999px;
+  background: #C85A17;
+  cursor: pointer;
+}
