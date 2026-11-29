@@ -1,0 +1,56 @@
+name: Build Vrat Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build React + Vite production bundle
+        run: npm run build
+
+      - name: Generate native Android project via Capacitor
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          node scripts/configure-android.mjs
+          npx @capacitor/assets generate --android --assetPath resources || true
+          npx cap sync android
+
+      - name: Compile Android APK (Gradle)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Rename APK cleanly
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Vrat-Kashi-Panchang.apk
+
+      - name: Upload Vrat-Kashi-Panchang.apk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vrat-Kashi-Panchang-APK
+          path: Vrat-Kashi-Panchang.apk
+          retention-days: 30
